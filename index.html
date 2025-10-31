@@ -1,0 +1,1000 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <title>Emotional Mastery in Negotiation — Interactive Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111c37;
+      --accent: #38bdf8;
+      --accent-dark: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --success: #34d399;
+      --warning: #f59e0b;
+      --danger: #f97316;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      font-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 55%),
+                  radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 48px 20px 24px;
+    }
+
+    .container {
+      width: min(1200px, 94vw);
+      margin-inline: auto;
+    }
+
+    .hero {
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-actions button {
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-actions button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #0f172a;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.35);
+    }
+
+    .hero-actions button.secondary {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero-actions button:hover {
+      transform: translateY(-2px);
+    }
+
+    .progress-card {
+      background: rgba(17, 28, 55, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-block: 16px 40px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      position: relative;
+      height: 12px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(135deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    main {
+      flex: 1;
+      padding-bottom: 100px;
+    }
+
+    .sections-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    section.module {
+      border-radius: var(--radius);
+      padding: min(36px, 5vw);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section.module::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), transparent 55%);
+      pointer-events: none;
+    }
+
+    section.module header {
+      padding: 0;
+      margin-bottom: 26px;
+    }
+
+    section.module h2 {
+      font-size: clamp(1.8rem, 3vw, 2.2rem);
+      margin: 0 0 8px;
+    }
+
+    section.module .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-body {
+      display: grid;
+      gap: 28px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .subsection {
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.8);
+      display: grid;
+      gap: 16px;
+    }
+
+    .subsection h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subsection p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.97rem;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin: 6px 0 0;
+    }
+
+    .checklist label {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(148, 163, 184, 0.08);
+      transition: background 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .checklist label:hover {
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .insight-card {
+      display: grid;
+      gap: 18px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .insight-card strong {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bae6fd;
+    }
+
+    details {
+      background: rgba(148, 163, 184, 0.1);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 18px 20px;
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    details .details-body {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .grid-two {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 880px) {
+      .grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      padding: 14px;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .breath-box {
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.88);
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 4px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #bae6fd;
+      transition: transform 4s ease-in-out;
+    }
+
+    .breath-circle.animate {
+      transform: scale(1.2);
+    }
+
+    .breath-controls button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: transparent;
+      color: #bae6fd;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .micro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .micro-actions button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .micro-actions button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #0f172a;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 14px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(56, 189, 248, 0));
+      grid-row: span 2;
+    }
+
+    .timeline-item strong {
+      font-size: 0.96rem;
+    }
+
+    .timeline-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .floating-widget {
+      position: fixed;
+      inset: auto 20px 20px auto;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      max-width: 280px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .floating-widget button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .floating-widget.closed {
+      display: none;
+    }
+
+    .footer {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding-top: 36px;
+      }
+      .progress-top {
+        gap: 6px;
+      }
+      .floating-widget {
+        inset: auto 12px 12px 12px;
+        max-width: unset;
+      }
+    }
+  </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <h1>Emotional Mastery in Negotiation</h1>
+        <p>Navigate your negotiation with emotional clarity. This interactive flow turns Stoic, CBT, mindfulness, and tactical negotiation wisdom into actionable steps that guide you <strong>before, during, and after</strong> every conversation.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="primary" data-scroll-to="#section-prep">Start with Preparation</button>
+        <button class="secondary" data-scroll-to="#section-inmoment">Jump to In-the-Moment Support</button>
+        <button class="secondary" data-scroll-to="#section-post">Reflect &amp; Integrate</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <aside class="progress-card">
+        <div class="progress-top">
+          <div>
+            <span class="progress-label">Emotional Resilience Progress</span>
+          </div>
+          <div>
+            <span data-progress-label="">0% Complete</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" data-progress-bar=""></div>
+        </div>
+        <div class="micro-actions" aria-label="Quick section filters">
+          <button data-scroll-to="#section-prep">Preparation</button>
+          <button data-scroll-to="#section-inmoment">In-the-Moment</button>
+          <button data-scroll-to="#section-post">Post-Negotiation</button>
+        </div>
+      </aside>
+
+      <div class="sections-grid">
+        <section class="module" id="section-prep">
+          <header>
+            <span class="tag">Section A — Before Negotiation</span>
+            <h2>Preparation Stage: Build Emotional Grounding</h2>
+            <p style="color: var(--muted); margin: 8px 0 0;">Clarify what matters most, anticipate your emotional landscape, and construct a resilient mindset before you walk into the room.</p>
+          </header>
+
+          <div class="section-body">
+            <div class="pill-list" aria-label="Concept anchors">
+              <span class="pill">Clarity</span>
+              <span class="pill">Emotional Intelligence</span>
+              <span class="pill">Stoic Framing</span>
+              <span class="pill">Mindfulness</span>
+            </div>
+
+            <div class="grid-two">
+              <div class="subsection">
+                <h3>🎯 Clarify Objectives <small style="color: var(--muted); font-weight: 500;">(From <em>Getting to Yes</em>)</small></h3>
+                <p>Define the strategic boundaries that keep you confident and flexible.</p>
+                <div class="checklist" role="group" aria-label="Clarify objectives checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Target Outcome:</strong> Draft the best-case resolution that satisfies both your interests and theirs.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Walk-Away Point:</strong> Set your minimum acceptable terms—anything below breaks the deal.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>BATNA Check:</strong> Write down your best alternative if this negotiation fails and the key steps to activate it.</span>
+                  </label>
+                </div>
+                <details>
+                  <summary>💡 Expand for BATNA booster prompts</summary>
+                  <div class="details-body">
+                    <ul>
+                      <li>List three concrete assets that make your BATNA credible.</li>
+                      <li>Who can support or reinforce this alternative?</li>
+                      <li>How does knowing your BATNA change your emotional posture?</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+
+              <div class="subsection">
+                <h3>🧠 Anticipate Emotional Triggers <small style="color: var(--muted); font-weight: 500;">(Emotional Intelligence)</small></h3>
+                <p>Surface potential friction points and your default reactions so you can respond instead of react.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Trigger Scan:</strong> Identify situations or statements that might frustrate, embarrass, or anger you.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Strength Inventory:</strong> List personal qualities or past wins that prove you can stay composed.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Support Strategy:</strong> Plan a grounding technique (breath, pause phrase) for each trigger.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-two">
+              <div class="subsection">
+                <h3>⚖️ Stoic Framing <small style="color: var(--muted); font-weight: 500;">(Epictetus)</small></h3>
+                <p>Shift your focus from outcomes to controllable actions and character.</p>
+                <div class="insight-card">
+                  <strong>Reflection Sequence</strong>
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <strong>1. Control Check</strong>
+                      <span>Ask: “What here is truly in my control?”</span>
+                    </div>
+                    <div class="timeline-item">
+                      <strong>2. Worst-Case Visualization</strong>
+                      <span>Imagine the negotiation failing—visualize yourself calm, composed, and principled.</span>
+                    </div>
+                    <div class="timeline-item">
+                      <strong>3. Response Plan</strong>
+                      <span>Write a one-liner describing how you’ll respond if tension spikes.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <h3>🧘 Mindfulness &amp; CBT Prep <small style="color: var(--muted); font-weight: 500;">(MBSR &amp; CBT)</small></h3>
+                <p>Defuse cognitive distortions and anchor your attention.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Automatic Thought Audit:</strong> Notice thoughts like “I must win”—write them down.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Reframe:</strong> Replace with “My mission is to find a fair, sustainable solution.”</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>1-Minute Breath Scan:</strong> Do a guided breath before stepping into the room.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="prep">
+                    <span><strong>Set Intention:</strong> Define the emotional quality you want to embody (e.g., calm curiosity).</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <details>
+              <summary>📝 Prep Journal — Save your reflections</summary>
+              <div class="details-body">
+                <textarea placeholder="Write out your objective clarity, triggers, reframes..." data-notes="prep"></textarea>
+                <div class="note-meta">
+                  <span>Auto-saves locally</span>
+                  <span data-last-saved="prep">Last saved: —</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="insight-card">
+              <strong>Prep Snapshot</strong>
+              <p>When you complete this stage, click below to mark it done and update your progress stats.</p>
+              <button class="secondary" data-complete-section="prep">Mark Preparation Complete ✅</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="module" id="section-inmoment">
+          <header>
+            <span class="tag" style="background: rgba(245, 158, 11, 0.2); color: #fcd34d;">Section B — During Negotiation</span>
+            <h2>In-the-Moment Regulation: Respond with Composure</h2>
+            <p style="color: var(--muted); margin: 8px 0 0;">Use tactical listening, controlled pauses, and values-based responses to stay grounded when pressure rises.</p>
+          </header>
+
+          <div class="section-body">
+            <div class="grid-two">
+              <div class="subsection">
+                <h3>🪞 Emotion Labeling <small style="color: var(--muted); font-weight: 500;">(Chris Voss)</small></h3>
+                <p>Identifying your internal state provides distance and choice.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Internal Label:</strong> Silently note, “I’m feeling cornered/defensive/excited.”</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>External Label (if constructive):</strong> “It seems like there’s a lot riding on this timeline.”</span>
+                  </label>
+                </div>
+                <details>
+                  <summary>💡 Labeling language bank</summary>
+                  <div class="details-body">
+                    <ul>
+                      <li>“It sounds like meeting the budget is the priority.”</li>
+                      <li>“It looks like you’re concerned about delivery speed.”</li>
+                      <li>“It feels like we both want stability in this partnership.”</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+
+              <div class="subsection">
+                <h3>😮‍💨 Pause &amp; Recenter</h3>
+                <p>Micro-pauses reset your nervous system and keep your voice steady.</p>
+                <div class="breath-box">
+                  <div class="breath-circle" id="breath-circle">Inhale</div>
+                  <div>4-4-6 Method: <strong>Inhale 4s</strong> → <strong>Hold 4s</strong> → <strong>Exhale 6s</strong></div>
+                  <div class="breath-controls">
+                    <button type="button" id="breath-start">Start Cycle</button>
+                    <button type="button" id="breath-stop">Stop</button>
+                  </div>
+                </div>
+                <div class="checklist" style="margin-top: 18px;">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Physical Reset:</strong> Take a sip of water, adjust posture, and release your shoulders.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-two">
+              <div class="subsection">
+                <h3>🎧 Empathic Listening &amp; Tactical Silence</h3>
+                <p>Demonstrate understanding, then leverage silence to invite deeper disclosure.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Reflective Listening:</strong> “You’re saying the cost is too high—can we unpack why?”</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Silence Discipline:</strong> Resist jumping in. Count to 5 before responding.</span>
+                  </label>
+                </div>
+                <details>
+                  <summary>🧭 Reframe library for tough moments</summary>
+                  <div class="details-body">
+                    <ul>
+                      <li><em>Accusation Audit:</em> “It might seem like we’re not flexible—what would flexibility look like to you?”</li>
+                      <li><em>Calibrated Question:</em> “How can we ensure this feels balanced for both sides?”</li>
+                      <li><em>Value Alignment:</em> “We both value long-term reliability—how does this option serve that?”</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+
+              <div class="subsection">
+                <h3>🛡️ Stoic Control &amp; Buddhist Detachment</h3>
+                <p>Detach from ego-driven “wins” to protect your poise and decision quality.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Control Filter:</strong> Ask, “Is this comment or emotion under my control?” If not, release it.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="moment">
+                    <span><strong>Ego Reminder:</strong> “This moment isn’t who I am; it’s a single scene in a larger story.”</span>
+                  </label>
+                </div>
+                <details>
+                  <summary>🧘 Detachment cues</summary>
+                  <div class="details-body">
+                    <ul>
+                      <li>Focus on breath sensation rather than their tone.</li>
+                      <li>Mentally note “thinking” when narratives spiral.</li>
+                      <li>Remember: principled actions &gt; outcome fixation.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <details>
+              <summary>📝 In-Session Notes — Capture real-time insights</summary>
+              <div class="details-body">
+                <textarea placeholder="Key statements, your labels, silent observations..." data-notes="moment"></textarea>
+                <div class="note-meta">
+                  <span>Auto-saves locally</span>
+                  <span data-last-saved="moment">Last saved: —</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="insight-card" style="background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4);">
+              <strong>Staying Centered</strong>
+              <p>Maintain a micro-mantra. Examples: “Curiosity over control.” “Lead with listening.” “Principles before pressure.”</p>
+              <button class="secondary" data-complete-section="moment">Mark In-the-Moment Complete ✅</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="module" id="section-post">
+          <header>
+            <span class="tag" style="background: rgba(52, 211, 153, 0.2); color: #bbf7d0;">Section C — After Negotiation</span>
+            <h2>Post-Negotiation Reflection: Integrate &amp; Reset</h2>
+            <p style="color: var(--muted); margin: 8px 0 0;">Consolidate insights, reinforce resilient habits, and end the cycle with gratitude and clarity.</p>
+          </header>
+
+          <div class="section-body">
+            <div class="grid-two">
+              <div class="subsection">
+                <h3>📓 CBT Reflection Journal</h3>
+                <p>Decode your emotional responses and track patterns.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="post">
+                    <span><strong>Emotion Log:</strong> What emotions surfaced? What triggered them?</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="post">
+                    <span><strong>Reaction Audit:</strong> Identify which responses were intentional vs. automatic.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <h3>🧭 Stoic Reflection <small style="color: var(--muted); font-weight: 500;">(Marcus Aurelius)</small></h3>
+                <p>Judge success by character and improvement, not just results.</p>
+                <div class="checklist">
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="post">
+                    <span><strong>Character Wins:</strong> Note moments you upheld courage, justice, self-control, or wisdom.</span>
+                  </label>
+                  <label>
+                    <input type="checkbox" class="task-checkbox" data-section="post">
+                    <span><strong>Iteration Plan:</strong> Decide one emotional skill to refine next time.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <h3>🌟 Gratitude &amp; Mindful Closure</h3>
+              <p>Seal in wins, release residue.</p>
+              <div class="checklist">
+                <label>
+                  <input type="checkbox" class="task-checkbox" data-section="post">
+                  <span><strong>Gratitude Moment:</strong> Identify at least one aspect that went right, however small.</span>
+                </label>
+                <label>
+                  <input type="checkbox" class="task-checkbox" data-section="post">
+                  <span><strong>Release Ritual:</strong> Take 3 calming breaths or a short walk; consciously let go of lingering tension.</span>
+                </label>
+              </div>
+            </div>
+
+            <details>
+              <summary>📝 Reflection Log — Lessons to carry forward</summary>
+              <div class="details-body">
+                <textarea placeholder="Summarize learnings, gratitude, next steps..." data-notes="post"></textarea>
+                <div class="note-meta">
+                  <span>Auto-saves locally</span>
+                  <span data-last-saved="post">Last saved: —</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="insight-card" style="background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4);">
+              <strong>Outcome: Emotional Resilience Built</strong>
+              <p>Consistent cycles of preparation, presence, and reflection create agility. Revisit any section before your next negotiation to sharpen mastery.</p>
+              <button class="secondary" data-complete-section="post">Mark Reflection Complete ✅</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <aside class="floating-widget" id="coach-card">
+    <div>
+      <strong>Quick Coach</strong>
+      <p style="margin: 4px 0 0; color: var(--muted); font-size: 0.85rem;">
+        Need a fast reset? Try a 30-second pause: inhale 4s, exhale 6s. Repeat 3× before replying.
+      </p>
+    </div>
+    <button type="button" id="coach-close">Hide Tip</button>
+  </aside>
+
+  <footer class="footer">
+    Continuous practice leads to emotional mastery. Start again whenever a new negotiation arises.
+  </footer>
+
+  <script>
+    (function () {
+      const scrollButtons = document.querySelectorAll("[data-scroll-to]");
+      scrollButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.querySelector(button.dataset.scrollTo);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      const progressBar = document.querySelector("[data-progress-bar]");
+      const progressLabel = document.querySelector("[data-progress-label]");
+      const checkboxes = document.querySelectorAll(".task-checkbox");
+      const sectionCompleteButtons = document.querySelectorAll("[data-complete-section]");
+      const completedSections = new Set();
+
+      function updateProgress() {
+        const totalItems = checkboxes.length + 3; // +3 for section completion buttons
+        let completedItems = Array.from(checkboxes).filter((cb) => cb.checked).length + completedSections.size;
+        const percent = Math.round((completedItems / totalItems) * 100);
+        progressBar.style.width = percent + "%";
+        progressLabel.textContent = percent + "% Complete";
+      }
+
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", updateProgress);
+      });
+
+      sectionCompleteButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const section = button.dataset.completeSection;
+          if (completedSections.has(section)) {
+            button.textContent = "Mark " + formatSectionName(section) + " Complete ✅";
+            completedSections.delete(section);
+          } else {
+            button.textContent = formatSectionName(section) + " Marked Complete 🎯";
+            completedSections.add(section);
+          }
+          updateProgress();
+        });
+      });
+
+      function formatSectionName(key) {
+        switch (key) {
+          case "prep": return "Preparation";
+          case "moment": return "In-the-Moment";
+          case "post": return "Reflection";
+          default: return "Section";
+        }
+      }
+
+      const notesAreas = document.querySelectorAll("[data-notes]");
+      const storageKey = "emotional-mastery-negotiation-notes-v1";
+      let storedNotes = {};
+      try {
+        storedNotes = JSON.parse(localStorage.getItem(storageKey)) || {};
+      } catch (error) {
+        storedNotes = {};
+      }
+
+      notesAreas.forEach((area) => {
+        const key = area.dataset.notes;
+        const lastSavedLabel = document.querySelector(`[data-last-saved="${key}"]`);
+        if (storedNotes[key]) {
+          area.value = storedNotes[key].text || "";
+          if (lastSavedLabel && storedNotes[key].timestamp) {
+            lastSavedLabel.textContent = "Last saved: " + new Date(storedNotes[key].timestamp).toLocaleString();
+          }
+        }
+
+        area.addEventListener("input", () => {
+          const now = Date.now();
+          storedNotes[key] = {
+            text: area.value,
+            timestamp: now
+          };
+          localStorage.setItem(storageKey, JSON.stringify(storedNotes));
+          if (lastSavedLabel) {
+            lastSavedLabel.textContent = "Last saved: " + new Date(now).toLocaleString();
+          }
+        });
+      });
+
+      const coachCard = document.getElementById("coach-card");
+      const coachClose = document.getElementById("coach-close");
+      coachClose.addEventListener("click", () => {
+        coachCard.classList.add("closed");
+      });
+
+      const breathCircle = document.getElementById("breath-circle");
+      const breathStart = document.getElementById("breath-start");
+      const breathStop = document.getElementById("breath-stop");
+      let breathInterval = null;
+      const breathPhases = [
+        { text: "Inhale", duration: 4000 },
+        { text: "Hold", duration: 4000 },
+        { text: "Exhale", duration: 6000 }
+      ];
+      let phaseIndex = 0;
+
+      function runBreathCycle() {
+        const current = breathPhases[phaseIndex];
+        breathCircle.textContent = current.text;
+        breathCircle.classList.toggle("animate", current.text !== "Hold");
+        phaseIndex = (phaseIndex + 1) % breathPhases.length;
+        breathInterval = setTimeout(runBreathCycle, current.duration);
+      }
+
+      breathStart.addEventListener("click", () => {
+        clearInterval(breathInterval);
+        phaseIndex = 0;
+        runBreathCycle();
+      });
+
+      breathStop.addEventListener("click", () => {
+        clearTimeout(breathInterval);
+        breathCircle.textContent = "Inhale";
+        breathCircle.classList.remove("animate");
+      });
+    })();
+  </script>
+
+
+</body></html>
